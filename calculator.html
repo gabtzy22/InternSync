@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InternSync — Calculator</title>
+  <meta name="description" content="InternSync calculator — track internship hours with breaks." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">IS</div>
+        <div class="brand__text">
+          <div class="brand__name">InternSync</div>
+          <div class="brand__tag">Calculator</div>
+        </div>
+      </div>
+      <div class="row">
+        <nav class="nav">
+          <a class="nav__link" href="index.html">Main</a>
+          <a class="nav__link" href="calendar.html">Calendar</a>
+          <a class="nav__link nav__link--active" href="calculator.html">Calculator</a>
+        </nav>
+        <button class="btn" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="page-header">
+      <div>
+        <h1 class="page-title">Hours Calculator</h1>
+        <p class="page-subtitle">Add a day, subtract breaks, and keep a clean attendance list.</p>
+      </div>
+      <div class="row row--end">
+        <select id="profileSelect" class="input" aria-label="Select active profile"></select>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">Add / edit day</h2>
+          <p class="card__hint">Saved entries appear in the list on the right.</p>
+        </div>
+
+        <form id="logForm" class="stack" autocomplete="off">
+          <label class="field">
+            <span class="field__label">Date</span>
+            <input id="date" class="input" type="date" required />
+          </label>
+
+          <div class="row row--between row--wrap">
+            <div class="meta">Quick duplicate: copy this day’s schedule, paste into another date.</div>
+            <div class="row">
+              <button id="copyDay" class="btn" type="button">Copy day</button>
+              <button id="pasteDay" class="btn" type="button">Paste day</button>
+            </div>
+          </div>
+
+          <div id="formNotice" class="notice notice--ok" hidden></div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="field__label">Start time</span>
+              <input id="startTime" class="input" type="time" step="60" required />
+            </label>
+            <label class="field">
+              <span class="field__label">End time</span>
+              <input id="endTime" class="input" type="time" step="60" required />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Overtime (hours)</span>
+            <input id="overtimeHours" class="input" type="number" min="0" step="0.25" placeholder="e.g., 1" />
+            <span class="field__help">Adds extra hours without a time picker.</span>
+          </label>
+
+          <div id="formError" class="notice notice--danger" hidden></div>
+
+          <div class="stack" id="breaks">
+            <div class="row row--between">
+              <div class="subtle-title">Non-working time (breaks)</div>
+              <button id="addBreak" class="btn" type="button">Add break</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Notes (optional)</span>
+            <textarea id="notes" class="input" rows="3" placeholder="Optional notes"></textarea>
+          </label>
+
+          <div class="row row--between row--wrap">
+            <div class="meta" id="computedHours">Hours: —</div>
+            <div class="row">
+              <button id="deleteLog" class="btn btn--danger" type="button">Delete</button>
+              <button class="btn btn--primary" type="submit">Save</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="stats stats--compact">
+          <div class="stat">
+            <div class="stat__label">Total hours logged</div>
+            <div class="stat__value" id="statTotal">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Hours remaining</div>
+            <div class="stat__value" id="statRemaining">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Expected finish date</div>
+            <div class="stat__value" id="statFinish">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">Attendance</h2>
+          <p class="card__hint" id="attendanceLabel">OJT Attendance as of: —</p>
+        </div>
+
+        <div class="stack">
+          <div id="attendanceList" class="attendance" aria-label="Attendance list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>InternSync — local-only data stored in your browser.</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/pages/calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InternSync — Calendar</title>
+  <meta name="description" content="InternSync calendar — mark workdays and track internship hours." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">IS</div>
+        <div class="brand__text">
+          <div class="brand__name">InternSync</div>
+          <div class="brand__tag">Calendar</div>
+        </div>
+      </div>
+      <div class="row">
+        <nav class="nav">
+          <a class="nav__link" href="index.html">Main</a>
+          <a class="nav__link nav__link--active" href="calendar.html">Calendar</a>
+          <a class="nav__link" href="calculator.html">Calculator</a>
+        </nav>
+        <button class="btn" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="page-header">
+      <div>
+        <h1 class="page-title">Calendar</h1>
+        <p class="page-subtitle">Click a day to add/edit your work log for that date.</p>
+      </div>
+      <div class="row row--end">
+        <select id="profileSelect" class="input" aria-label="Select active profile"></select>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card__header card__header--tight">
+          <div class="row row--between row--wrap">
+            <div class="row">
+              <button id="prevMonth" class="btn" type="button">←</button>
+              <button id="today" class="btn" type="button">Today</button>
+              <button id="nextMonth" class="btn" type="button">→</button>
+            </div>
+            <div class="meta" id="monthLabel">—</div>
+          </div>
+        </div>
+
+        <div class="calendar">
+          <div class="calendar__dow">
+            <div class="calendar__dowCell">Mon</div>
+            <div class="calendar__dowCell">Tue</div>
+            <div class="calendar__dowCell">Wed</div>
+            <div class="calendar__dowCell">Thu</div>
+            <div class="calendar__dowCell">Fri</div>
+            <div class="calendar__dowCell">Sat</div>
+            <div class="calendar__dowCell">Sun</div>
+          </div>
+          <div class="calendar__grid" id="calendarGrid" aria-label="Month calendar"></div>
+        </div>
+
+        <div class="card__footer">
+          <div class="pill" id="finishPill" title="Calculated finish date">Finish: —</div>
+          <div class="pill" id="totalPill" title="Total logged hours">Total: —</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">Day log</h2>
+          <p class="card__hint" id="selectedDateLabel">Select a date to edit.</p>
+        </div>
+
+        <form id="dayForm" class="stack" autocomplete="off">
+          <label class="chip" style="align-self:flex-start">
+            <input id="isAbsent" type="checkbox" />
+            <span class="chip__label">Unavailable (red mark)</span>
+          </label>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="field__label">Start time</span>
+              <input id="startTime" class="input" type="time" step="60" />
+            </label>
+            <label class="field">
+              <span class="field__label">End time</span>
+              <input id="endTime" class="input" type="time" step="60" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Overtime (hours)</span>
+            <input id="overtimeHours" class="input" type="number" min="0" step="0.25" placeholder="e.g., 1" />
+            <span class="field__help">Adds extra hours without a time picker.</span>
+          </label>
+
+          <div id="formError" class="notice notice--danger" hidden></div>
+
+          <div class="stack" id="breaks">
+            <div class="row row--between">
+              <div class="subtle-title">Non-working time (breaks)</div>
+              <button id="addBreak" class="btn" type="button">Add break</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Notes (optional)</span>
+            <textarea id="notes" class="input" rows="3" placeholder="Optional notes for this day"></textarea>
+          </label>
+
+          <div class="row row--between row--wrap">
+            <div class="meta" id="computedHours">Hours: —</div>
+            <div class="row">
+              <button id="copyDay" class="btn" type="button">Copy day</button>
+              <button id="pasteDay" class="btn" type="button">Paste day</button>
+              <button id="deleteDay" class="btn btn--danger" type="button">Delete</button>
+              <button id="saveDay" class="btn btn--primary" type="submit">Save</button>
+            </div>
+          </div>
+
+          <div class="hint" id="dayHint">Tip: if you don’t have a log for a day, leave it blank.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>InternSync — local-only data stored in your browser.</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/pages/calendar.js"></script>
+</body>
+</html>

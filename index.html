@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InternSync — Main</title>
+  <meta name="description" content="InternSync — Internship Calculator and Calendar for fun (and for my convenience of course)" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">IS</div>
+        <div class="brand__text">
+          <div class="brand__name">InternSync</div>
+          <div class="brand__tag">Internship calculator + calendar</div>
+        </div>
+      </div>
+      <div class="row">
+        <nav class="nav">
+          <a class="nav__link nav__link--active" href="index.html">Main</a>
+          <a class="nav__link" href="calendar.html">Calendar</a>
+          <a class="nav__link" href="calculator.html">Calculator</a>
+        </nav>
+        <button class="btn" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="hero">
+      <h1 class="hero__title">InternSync</h1>
+      <p class="hero__subtitle">Internship Calculator and Calendar for fun (and for my convenience of course)</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="calendar.html">Open Calendar</a>
+        <a class="btn" href="calculator.html">Open Calculator</a>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">Profile</h2>
+          <p class="card__hint">Create a local profile (no accounts). Data is saved in your browser.</p>
+        </div>
+
+        <div class="stack" id="profileStatus" role="status" aria-live="polite"></div>
+
+        <div class="stack">
+          <label class="field">
+            <span class="field__label">Active profile</span>
+            <div class="row">
+              <select id="profileSelect" class="input" aria-label="Select active profile"></select>
+              <button id="newProfileBtn" class="btn" type="button">New</button>
+              <button id="deleteProfileBtn" class="btn btn--danger" type="button">Delete</button>
+            </div>
+            <span class="field__help">Profiles are stored locally in this browser.</span>
+          </label>
+
+          <form id="profileForm" class="stack" autocomplete="off">
+            <div class="grid-2">
+              <label class="field">
+                <span class="field__label">Profile name</span>
+                <input id="profileName" class="input" type="text" placeholder="e.g., BSIT Internship" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Hours required</span>
+                <input id="hoursRequired" class="input" type="number" min="1" step="0.25" placeholder="e.g., 486" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field__label">Job description</span>
+              <textarea id="jobDescription" class="input" rows="3" placeholder="e.g., IT Support / Web Developer Intern" required></textarea>
+            </label>
+
+            <div class="grid-2">
+              <label class="field">
+                <span class="field__label">Internship start date</span>
+                <input id="startDate" class="input" type="date" required />
+                <span class="field__help">Used to forecast your expected finish date.</span>
+              </label>
+              <label class="field">
+                <span class="field__label">Expected hours per working day</span>
+                <input id="expectedDailyHours" class="input" type="number" min="0" step="0.25" placeholder="e.g., 8" required />
+                <span class="field__help">Used for future days you haven’t logged yet.</span>
+              </label>
+            </div>
+
+            <fieldset class="fieldset">
+              <legend class="fieldset__legend">Working days</legend>
+              <div class="chips" id="workdays"></div>
+              <div class="fieldset__help">Select which weekdays you usually work.</div>
+            </fieldset>
+
+            <div class="grid-2">
+              <label class="field">
+                <span class="field__label">Company / Department (optional)</span>
+                <input id="company" class="input" type="text" placeholder="e.g., Acme Corp — IT" />
+              </label>
+              <label class="field">
+                <span class="field__label">School / Program (optional)</span>
+                <input id="school" class="input" type="text" placeholder="e.g., University — BSIT" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field__label">Notes / Requirements (optional)</span>
+              <textarea id="requirements" class="input" rows="3" placeholder="e.g., Weekly progress report, time sheet signed every Friday"></textarea>
+            </label>
+
+            <div class="row row--end">
+              <button id="saveProfileBtn" class="btn btn--primary" type="submit">Save profile</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">Progress</h2>
+          <p class="card__hint">Totals and finish estimate update automatically.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__label">Total hours logged</div>
+            <div class="stat__value" id="statTotal">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Hours remaining</div>
+            <div class="stat__value" id="statRemaining">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Expected finish date</div>
+            <div class="stat__value" id="statFinish">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Days logged</div>
+            <div class="stat__value" id="statDays">—</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="stack">
+          <h3 class="subtle-title">Quick tips</h3>
+          <ul class="list">
+            <li>Log your day once in Calculator or Calendar (both use the same data).</li>
+            <li>Add breaks (e.g., lunch) so they don’t count toward hours as well as your overtime hours.</li>
+            <li>The finish date uses your working days + expected daily hours for future days.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>InternSync — Self Project of an Unpaid Intern.</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/pages/main.js"></script>
+</body>
+</html>
